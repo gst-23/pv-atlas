@@ -142,3 +142,13 @@ h2, h3 { letter-spacing: -.45px; font-weight: 700; }
   .app-main { background: #fff; }
   .brand { gap: 8px; }
 }
+
+/* v2.1: accesso password e pagina account */
+.login-card #login-form { display: grid; gap: 15px; margin-top: 19px; }
+.login-card #login-form .btn { width: 100%; justify-content: center; min-height: 45px; }
+.login-card #login-form .field input { width: 100%; }
+.pv-account-panel { max-width: 590px; }
+.pv-change-password-form { display: grid; gap: 15px; margin-top: 20px; }
+.pv-change-password-form .field input { width: 100%; }
+.pv-change-password-form .btn { justify-self: start; }
+@media (max-width: 750px) { .pv-change-password-form .btn { width: 100%; justify-content: center; } }

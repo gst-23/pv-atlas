@@ -57,7 +57,7 @@ function showToast(message,bad=false){
   const el=document.createElement('div');el.className='toast'+(bad?' bad':'');el.setAttribute('role','status');el.textContent=message;document.body.append(el);
   clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.remove(),5300);
 }
-function renderLogin({emailSent=false,error='',denied=false}={}) {
+function renderLogin({error='',denied=false,email=''}={}) {
   state.mode='login';
   root.className='';
   root.innerHTML=`<div class="login-bg"><section class="login-visual">
@@ -67,12 +67,14 @@ function renderLogin({emailSent=false,error='',denied=false}={}) {
   </section><section class="login-form-pane"><div class="login-card">
     <div class="brand" style="padding:0"><span class="brand-wordmark" aria-label="ERRECI">ER<em>RE</em>CI</span><span class="brand-product">PV Atlas<small>Gestione fotovoltaico</small></span></div>
     <h2>${denied?'Accesso da autorizzare':'Accedi al portale'}</h2>
-    <p>${denied?'Questa email non è ancora stata abilitata dal responsabile. Dopo il primo accesso, aggiungi il tuo utente in pv_portal_members.':'Ricevi un link di accesso via email. La consultazione è riservata agli utenti autorizzati.'}</p>
-    ${emailSent?'<div class="notice mt">Email inviata. Apri il link ricevuto per accedere, poi torna qui.</div>':''}
-    ${error?`<div class="callout mt">${txt(error)}</div>`:''}
-    <form id="login-form"><div class="field"><label for="login-email">Email di lavoro</label><input id="login-email" name="email" type="email" placeholder="nome@azienda.it" required autocomplete="email" /></div>
-    <button class="btn btn-primary" type="submit">Invia link di accesso ${icon('arrow')}</button></form>
-    <p class="login-meta">I dati risiedono su Supabase, non nel repository GitHub. Autenticazione tramite Supabase Auth e Row Level Security.</p>
+    <p>${denied?'L’account è autenticato, ma non è ancora autorizzato a consultare PV Atlas. Chiedi all’amministratore di aggiungerlo a pv_portal_members.':'Inserisci email e password del tuo account Supabase. Non è necessario inviare un link via email.'}</p>
+    ${error?`<div class="callout mt" role="alert">${txt(error)}</div>`:''}
+    ${denied?'':`<form id="login-form" autocomplete="on">
+      <div class="field"><label for="login-email">Email di lavoro</label><input id="login-email" name="email" type="email" placeholder="nome@azienda.it" value="${txt(email)}" required autocomplete="username" /></div>
+      <div class="field pv-password-field"><label for="login-password">Password</label><input id="login-password" name="password" type="password" placeholder="La tua password" required autocomplete="current-password" /></div>
+      <button class="btn btn-primary" type="submit">Accedi ${icon('arrow')}</button>
+    </form>`}
+    <p class="login-meta">Accesso riservato agli utenti autorizzati. Per impostare la prima password senza email, usa la procedura amministrativa nella guida; non inviare mai la password in chat.</p>
     ${denied?'<button class="link-muted mt" data-action="logout">Esci e prova con un altro indirizzo</button>':''}
   </div></section></div>`;
 }
@@ -95,10 +97,10 @@ function shellHtml(){
       </nav></div>
       <div><div class="side-label">Gestione dati</div><nav class="nav">${navButton('importa','Importa CSV','upload')} ${navButton('guida','Come funziona','info')}</nav></div>
       <div class="side-bottom"><div class="profile"><span class="avatar">${txt(displayUser[0]?.toUpperCase()||'U')}</span><div class="profile-meta"><b title="${txt(displayUser)}">${txt(displayUser)}</b><small>${txt(role)}</small></div></div>
-        ${state.mode!=='demo'?`<button class="link-muted" data-action="logout">${icon('logout',14)} Esci dal portale</button>`:'<span class="side-footnote">Connetti Supabase per usare dati reali.</span>'}
-        <div class="side-footnote">PV Atlas v2.0 · ERRECI</div></div>
+        ${state.mode!=='demo'?`<button class="link-muted" data-view="account">${icon('info',14)} Password e account</button><button class="link-muted" data-action="logout">${icon('logout',14)} Esci dal portale</button>`:'<span class="side-footnote">Connetti Supabase per usare dati reali.</span>'}
+        <div class="side-footnote">PV Atlas v2.1 · ERRECI</div></div>
     </aside>
-    <main class="app-main"><header class="topbar"><div style="display:flex;align-items:center;gap:13px"><button class="menu-btn" data-action="menu" aria-label="Apri menu">${icon('menu')}</button><div class="breadcrumb">Workspace <span>/</span> <strong>${txt({dashboard:'Panoramica',impianti:'Impianti',rapporti:'Interventi',anomalie:'Anomalie',qualita:'Dati da verificare',importa:'Importazione CSV',guida:'Guida'}[state.view]||'Impianto')}</strong></div></div><div class="topactions"><span class="chip"><span class="dot"></span>${state.mode==='demo'?'Dati dimostrativi':'Database collegato'}</span>${state.mode==='demo'?'<span class="chip demo-chip">ANTEPRIMA</span>':`<span class="chip">${txt(state.role||'')}</span>`}</div></header>
+    <main class="app-main"><header class="topbar"><div style="display:flex;align-items:center;gap:13px"><button class="menu-btn" data-action="menu" aria-label="Apri menu">${icon('menu')}</button><div class="breadcrumb">Workspace <span>/</span> <strong>${txt({dashboard:'Panoramica',impianti:'Impianti',rapporti:'Interventi',anomalie:'Anomalie',qualita:'Dati da verificare',importa:'Importazione CSV',guida:'Guida',account:'Password e account'}[state.view]||'Impianto')}</strong></div></div><div class="topactions"><span class="chip"><span class="dot"></span>${state.mode==='demo'?'Dati dimostrativi':'Database collegato'}</span>${state.mode==='demo'?'<span class="chip demo-chip">ANTEPRIMA</span>':`<span class="chip">${txt(state.role||'')}</span>`}</div></header>
       ${state.mode==='demo'?'<div class="notice">Modalità anteprima: i nomi e i valori mostrati sono <strong>fittizi</strong>. I sei rapporti reali non sono pubblicati su GitHub: si caricano in Supabase dall’area Importa CSV, dopo la configurazione.</div>':''}
       <section id="route" class="route-appear">${renderPage()}</section>
     </main></div>`;
@@ -111,7 +113,7 @@ function render(){
 function renderPage(){
   if(state.view==='impianti')return state.plantId?plantDetail():plantList();
   if(state.view==='rapporti')return state.reportId?reportDetail():reportList();
-  return ({dashboard:dashboard,anomalie:anomaliesPage,qualita:qualityPage,importa:importPage,guida:guidePage}[state.view]||dashboard)();
+  return ({dashboard:dashboard,anomalie:anomaliesPage,qualita:qualityPage,importa:importPage,guida:guidePage,account:accountPage}[state.view]||dashboard)();
 }
 function heading(eyebrow,title,subtitle,action=''){
   return `<div class="hero"><div><div class="eyebrow">${txt(eyebrow)}</div><h1>${txt(title)}</h1><p class="subtitle">${txt(subtitle)}</p></div>${action}</div>`;
@@ -262,6 +264,21 @@ function importPage(){
       <div class="record-list mt">${TABLE_ORDER.map(t=>`<div class="record-row"><div class="record-row-text"><strong class="mono">${t}.csv</strong><small>${TABLE_COLUMNS[t].length} colonne definite</small></div><button class="small-link" data-template="${t}">${icon('download',13)} Modello</button></div>`).join('')}</div></section>
       <section class="panel"><h2 style="margin-bottom:11px">Importazioni recenti</h2>${table('import_history').length?`<div class="record-list">${[...table('import_history')].sort((a,b)=>String(b.imported_at).localeCompare(String(a.imported_at))).slice(0,6).map(x=>`<div class="record-row"><span class="record-dot">${icon('check',15)}</span><div class="record-row-text"><strong>${txt(x.file_name)}</strong><small>${fmt(x.row_count)} righe · ${txt(x.imported_at?.slice(0,10)||'')}</small></div></div>`).join('')}</div>`:emptySmall('Nessuna importazione registrata.')}</section></section></div>`;
 }
+function accountPage(){
+  if(state.mode!=='ready')return '';
+  return `${heading('Accesso protetto','Password e account','Modifica la password del tuo utente senza ricorrere alle email di accesso.')}
+    <div class="panel pv-account-panel">
+      <h2>Modifica password</h2>
+      <p class="soft small mt">Utente: <strong>${txt(state.user?.email||'')}</strong>. Usa una password nuova e unica di almeno 12 caratteri. Non verrà salvata nel portale.</p>
+      <form id="change-password-form" class="pv-change-password-form" autocomplete="off">
+        <div class="field"><label for="current-password">Password attuale</label><input id="current-password" name="current_password" type="password" autocomplete="current-password" required /></div>
+        <div class="field"><label for="new-password">Nuova password</label><input id="new-password" name="new_password" type="password" minlength="12" autocomplete="new-password" required /></div>
+        <div class="field"><label for="confirm-password">Conferma nuova password</label><input id="confirm-password" name="confirm_password" type="password" minlength="12" autocomplete="new-password" required /></div>
+        <button class="btn btn-primary" type="submit">Aggiorna password ${icon('check')}</button>
+      </form>
+      <p class="small muted mt">Se Supabase richiede una riautenticazione tramite email, non disabilitare la protezione: verifica la configurazione con l'amministratore.</p>
+    </div>`;
+}
 function guidePage(){return `${heading('Configurazione e utilizzo','Come funziona PV Atlas','Un unico archivio per i rapporti di manutenzione, collegato al database Supabase.')}
   <div class="stack"><div class="panel"><h2>1. Configura il database</h2><p class="soft small mt">Esegui <code>supabase/schema.sql</code> nel SQL Editor del progetto Supabase. Le tabelle hanno il prefisso <code>pv_</code> per non interferire con altre applicazioni. La sicurezza RLS richiede un utente autorizzato nella tabella <code>pv_portal_members</code>.</p></div>
   <div class="panel"><h2>2. Connetti il portale</h2><p class="soft small mt">Modifica <code>config.js</code> inserendo Project URL e publishable/anon key. NON inserire service_role o password. Pubblica su GitHub Pages: Settings → Pages → Deploy from a branch → main / (root).</p></div>
@@ -407,12 +424,55 @@ document.addEventListener('input',ev=>{
   }
 });
 document.addEventListener('submit',async ev=>{
-  if(ev.target.id!=='login-form')return;ev.preventDefault();
-  const email=ev.target.elements.email.value.trim();if(!email)return;
-  const submit=ev.target.querySelector('button[type=submit]');submit.disabled=true;submit.textContent='Invio in corso…';
-  const redirect=new URL('./',window.location.href).href;
-  const {error}=await state.client.auth.signInWithOtp({email,options:{emailRedirectTo:redirect}});
-  if(error)renderLogin({error:error.message});else renderLogin({emailSent:true});
+  if(ev.target.id==='login-form'){
+    ev.preventDefault();
+    if(!state.client)return;
+    const email=ev.target.elements.email.value.trim();
+    const password=ev.target.elements.password.value;
+    if(!email||!password)return;
+    const submit=ev.target.querySelector('button[type=submit]');
+    if(submit.disabled)return;
+    submit.disabled=true;
+    submit.textContent='Accesso in corso…';
+    try{
+      const {error}=await state.client.auth.signInWithPassword({email,password});
+      if(error)throw error;
+      await authenticate();
+    }catch(e){
+      const message=String(e?.message||'');
+      const human=/invalid login credentials|invalid credentials/i.test(message)
+        ? 'Email o password non corretti. Verifica le credenziali e riprova.'
+        : /email not confirmed/i.test(message)
+          ? 'Indirizzo email non ancora confermato nel progetto Supabase.'
+          : /rate limit|too many requests/i.test(message)
+            ? 'Troppi tentativi di accesso: riprova più tardi.'
+            : 'Accesso non riuscito: '+message;
+      renderLogin({error:human,email});
+    }
+    return;
+  }
+  if(ev.target.id==='change-password-form'){
+    ev.preventDefault();
+    if(!state.client||state.mode!=='ready')return;
+    const current=ev.target.elements.current_password.value;
+    const updated=ev.target.elements.new_password.value;
+    const confirmed=ev.target.elements.confirm_password.value;
+    if(updated.length<12){showToast('La nuova password deve avere almeno 12 caratteri.',true);return;}
+    if(updated!==confirmed){showToast('La conferma non coincide con la nuova password.',true);return;}
+    if(updated===current){showToast('La nuova password deve essere diversa da quella attuale.',true);return;}
+    const submit=ev.target.querySelector('button[type=submit]');
+    if(submit.disabled)return;
+    submit.disabled=true;
+    submit.textContent='Aggiornamento in corso…';
+    try{
+      // Il metodo autenticato aggiorna la password tramite Supabase Auth.
+      const {error}=await state.client.auth.updateUser({password:updated,current_password:current});
+      if(error)throw error;
+      ev.target.reset();
+      showToast('Password aggiornata. Usa la nuova password al prossimo accesso.');
+    }catch(e){showToast('Impossibile aggiornare la password: '+String(e?.message||e),true);}
+    finally{submit.disabled=false;submit.textContent='Aggiorna password';}
+  }
 });
 document.addEventListener('change',async ev=>{
   if(ev.target.id==='csv-files'){
