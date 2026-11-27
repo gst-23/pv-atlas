@@ -1,0 +1,144 @@
+/* PV Atlas v2 — ERRECI light theme.
+   The exact corporate red can be adjusted in one place: --accent.
+   Trebuchet MS uses the system font, no fonts are bundled or downloaded. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel2: #f7f8fa;
+  --stroke: #e4e6e9;
+  --faded: #667181;
+  --text: #19212c;
+  --soft: #465365;
+  --accent: #c70c22;
+  --accent-ink: #ffffff;
+  --green: #167341;
+  --amber: #9a5a08;
+  --red: #ba1730;
+  --radius: 16px;
+  --shadow: 0 16px 50px rgba(38, 45, 55, .09);
+}
+html, body, button, input, select, textarea, .mono {
+  font-family: "Trebuchet MS", Trebuchet, Arial, sans-serif;
+}
+body { background: var(--bg); color: var(--text); font-size: 14px; }
+.mono { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; letter-spacing: -.2px; }
+input, select, textarea { color: var(--text); }
+::selection { background: #f8c9cf; color: #4b0b17; }
+:focus-visible { outline: 3px solid #ed7380; outline-offset: 3px; }
+a { color: var(--accent); }
+h1 { letter-spacing: -1.1px; font-weight: 700; }
+h2, h3 { letter-spacing: -.45px; font-weight: 700; }
+.boot-logo, .accent, .eyebrow { color: var(--accent); }
+
+/* Shell and wordmark */
+.sidebar { background: #fff; border-right: 1px solid var(--stroke); box-shadow: 8px 0 28px rgba(32, 35, 42, .018); }
+.app-main { background: #fff; }
+.brand { gap: 10px; padding-left: 7px; padding-right: 0; letter-spacing: 0; }
+.brand-wordmark { font-size: 18px; font-weight: 900; letter-spacing: -1.6px; color: #25272d; line-height: 1; }
+.brand-wordmark em { color: var(--accent); font-style: normal; }
+.brand-product { border-left: 1px solid #d8dce0; padding-left: 11px; line-height: 1.12; font-size: 18px; font-weight: 800; color: #222832; }
+.brand-product small { display: block; margin-top: 4px; color: #83909e; font-weight: 600; font-size: 9px; line-height: 1.15; text-transform: uppercase; letter-spacing: .38px; }
+.side-label { color: #7b8794; }
+.nav-item { color: #546171; }
+.nav-item:hover { background: #f4f5f7; color: #212a35; }
+.nav-item.active, .nav-item.active:hover { background: var(--accent); color: #fff; box-shadow: 0 4px 13px rgba(199,12,34,.13); }
+.nav-item.active .nav-count { color: #fff; opacity: .84; }
+.nav-item .nav-count { color: #8993a0; }
+.side-bottom { border-top-color: var(--stroke); }
+.profile-meta small, .side-footnote, .muted { color: var(--faded); }
+.avatar { background: #fff0f1; border-color: #f5c5cb; color: var(--accent); }
+.link-muted { color: #647185; }
+.link-muted:hover { color: var(--accent); }
+.breadcrumb { color: #818b98; }
+.breadcrumb strong { color: #344052; }
+.chip { background: #f8f9fb; color: #455163; border-color: #e6e8ed; }
+.dot { background: var(--accent); box-shadow: 0 0 0 3px #c70c2217; }
+.demo-chip { background: #fff4ef; border-color: #f5d7cb; color: #a85929; }
+.subtitle { color: var(--faded); }
+
+/* Actions, cards, charts */
+.btn { background: #fff; border-color: #d9dde2; color: #2a3441; }
+.btn:hover { border-color: #c2c8cf; background: #f8f9fa; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-primary:hover { background: #a7071b; border-color: #a7071b; color: #fff; }
+.btn-ghost { background: #fff; }
+.kpi { background: #fff; border: 1px solid var(--stroke); border-left: 3px solid var(--accent); box-shadow: 0 3px 14px rgba(32,38,49,.026); }
+.kpi:after { border-color: #c70c2208; }
+.kpi .kpi-label { color: #606d7b; }
+.kpi .kpi-hint { color: #738092; }
+.kpi .kpi-ico { color: var(--accent); opacity: 1; }
+.kpi-feature, .kpi-feature .kpi-label, .kpi-feature .kpi-hint { background: #fff; color: inherit; }
+.kpi-feature .kpi-value { color: var(--accent); }
+.panel { background: #fff; border-color: var(--stroke); box-shadow: 0 4px 20px rgba(34, 38, 44, .035); }
+.panel-btn, .small-link { color: var(--accent); }
+.chart-head .mono { color: #384456; }
+.bar-track { background: #f0f1f4; }
+.bar-fill { background: linear-gradient(90deg,#c70c22,#e83f53); }
+.bar-fill.amber { background: linear-gradient(90deg,#c59c52,#edc576); }
+.record-row { border-top-color: #eef0f2; }
+.record-dot, .plant-mark { border-color: #f4d7dc; background: #fff1f3; color: var(--accent); }
+.record-row-right { color: #455163; }
+.status.good { color: #167341; background: #e9f5ec; }
+.status.warn { color: #965409; background: #fff4e0; }
+.status.bad { color: #b51d32; background: #ffecef; }
+.status.neutral { color: #586473; background: #edf0f3; }
+.plant-card { background: #fff; color: var(--text); box-shadow: 0 4px 17px rgba(30,33,40,.04); }
+.plant-card:hover { border-color: #e3a4ac; background: #fffafb; }
+.plant-card p, .plant-power span, .plant-bottom .tiny { color: #687586; }
+.searchbox { background: #fff; }
+.searchbox input { color: #202936; }
+.searchbox input::placeholder, .field input::placeholder { color: #929ba7; }
+.seg-tabs { background: #f6f7f9; }
+.seg-tabs button { color: #657181; }
+.seg-tabs button.active { background: #fff; color: var(--accent); box-shadow: 0 1px 5px rgba(29,35,42,.07); }
+.backbtn { background: #fff; color: var(--text); }
+.summary-item { background: #fafbfc; }
+.summary-item strong { color: #253041; }
+.info-row { border-bottom-color: #e9edf0; }
+.data-table-wrapper { border-color: var(--stroke); }
+.data-table th { background: #f6f7f9; color: #637185; }
+.data-table td { border-top-color: #ebedf0; color: #465266; }
+.data-table tr:hover td { background: #fff9fa; }
+.data-table td strong { color: #243044; }
+.mini-select { background: #fff; color: #3c4858; border-color: #d9dee5; }
+.issue { background: #fff; border-color: var(--stroke); }
+.issue p, .issue small { color: #5a6676; }
+.callout { border-color: #f4d6b2; background: #fffaf1; color: #815017; }
+.callout code { color: #a53323; }
+.notice { border: 1px solid #edd5d9; background: #fff7f8; color: #6c3e47; }
+.empty { color: var(--faded); }
+.empty .empty-glyph { background: #fff0f2; color: var(--accent); }
+.empty h3 { color: var(--text); }
+.import-drop { background: #fffafb; border: 1.5px dashed #e8a5ae; }
+.import-drop:hover, .import-drop.dragover { background: #fff0f3; border-color: var(--accent); }
+.import-drop svg { color: var(--accent); }
+.import-drop p { color: var(--faded); }
+.file-item { background: #fafbfc; }
+.file-item.error { border-color: #db8895; }
+.progress { background: #f0edf0; }
+.progress-fill { background: var(--accent); }
+
+/* Login and notifications */
+.login-bg { background: #fff; }
+.login-visual { background: radial-gradient(circle at 62% 35%, #fff0f2, #fff8f9 52%, #f8e9eb); border: 1px solid #f4dde0; }
+.login-orbit { border-color: #c70c2222; }
+.login-orbit:before { border-color: #c70c2240; }
+.login-orbit:after { background: radial-gradient(circle at 35% 29%, #f17b89,#cf1028 55%,#9d071a); box-shadow: 0 0 110px #c70c222c; }
+.login-visual p { color: #5a6574; }
+.login-form-pane { background: #fff; }
+.login-card h2 { color: #212a36; }
+.login-card p { color: var(--faded); }
+.field label { color: #3f4c5c; }
+.field input { border-color: #dce0e5; background: #fff; color: var(--text); }
+.field input:focus { border-color: var(--accent); }
+.toast { background: #f9e7ea; color: #751122; }
+.toast.bad { background: #ffe3e5; color: #901729; }
+.menu-btn { background: #fff; color: var(--text); }
+/* Keep a white, red-accent brand across desktop/mobile without changing data logic. */
+@media (max-width: 750px) {
+  .sidebar { background: #fff; }
+  .mobile-overlay.show { background: rgba(23,29,40,.38); }
+  .app-main { background: #fff; }
+  .brand { gap: 8px; }
+}
